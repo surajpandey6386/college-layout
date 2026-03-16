@@ -1,0 +1,2113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE STUDY HALL COLLEGE</title>
+    <link rel="stylesheet" href="new.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===== LOGIN / SIGNUP MODAL ===== -->
+    <div class="modal-overlay" id="authModal">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button
+            class="auth-tab active"
+            id="loginTab"
+            onclick="switchTab('login')"
+          >
+            Login
+          </button>
+          <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">
+            Sign Up
+          </button>
+        </div>
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+          <div class="auth-logo">⬡ THE STUDY HALL COLLEGE</div>
+          <p class="auth-sub">Welcome back! Login to your account</p>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" />
+          </div>
+          <div class="form-check">
+            <label><input type="checkbox" /> Remember me</label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <button class="auth-btn">Login →</button>
+          <p class="auth-switch">
+            Don't have an account?
+            <a href="#" onclick="switchTab('signup')">Sign Up</a>
+          </p>
+        </div>
+        <!-- Signup Form -->
+        <div class="auth-form hidden" id="signupForm">
+          <div class="auth-logo">⬡ THE STUDY HALL COLLEGE</div>
+          <p class="auth-sub">Create your account today</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="First name" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Last name" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 00000 00000" />
+          </div>
+          <div class="form-group">
+            <label>Course / Program</label>
+            <select>
+              <option value="">Select your course</option>
+              <option>BCA</option>
+              <option>BBA</option>
+              <option>B.Tech</option>
+              <option>B.Com</option>
+              <option>BA.JMC</option>
+              <option>MCA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="Create a strong password" />
+          </div>
+          <button class="auth-btn">Create Account →</button>
+          <p class="auth-switch">
+            Already have an account?
+            <a href="#" onclick="switchTab('login')">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TOP INFO BAR ===== -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-item">✉ thestudyhallcollege@gmail.com</span>
+        <span class="topbar-item">📞 +91-8400078621</span>
+      </div>
+      <div class="topbar-right">
+        <span class="admission-badge">🎓 Admissions Open 2026</span>
+        <div class="social-links">
+          <a href="https://www.facebook.com/StudyHallCollege/" aria-label="Facebook">f</a>
+          <a href="https://www.linkedin.com/company/study-hall-college/" aria-label="Linked.in">in</a>
+          <a href="https://www.instagram.com/studyhallcollege_official?igsh=anpzY3RqZDM3MXJk" aria-label="Instagram">In</a>
+          <a href="https://youtube.com/@studyhallcollege?si=qm9refhffxaWvS7A" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <div class="logo-icon">
+            <img
+              class="imagelogo"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfMysFSHWpJbCNRlbeECPll4XZVtBghLX23g&s"
+              alt="logo"
+            />
+          </div>
+          <div class="logo-text">
+            <span class="logo-main">THE STUDY HALL COLLEGE</span>
+            <span class="logo-sub">Institute of Technology</span>
+          </div>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+        <label for="nav-toggle" class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </label>
+
+        <nav class="nav-links">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#courses" class="nav-link">Courses</a>
+          <a href="#faculty" class="nav-link">Faculty</a>
+          <a href="#admission" class="nav-link">Admission</a>
+          <a href="#contact" class="nav-link">Contact</a>
+
+          <!-- Others Dropdown -->
+          <div class="nav-dropdown">
+            <button class="nav-link dropdown-trigger">Others ▾</button>
+            <div class="dropdown-menu">
+              <a
+                href="#events-section"
+                class="dropdown-item"
+                onclick="showSection('events-section')"
+              >
+                <span class="dd-icon">🎉</span>
+                <div>
+                  <strong>Events</strong><small>Campus events & photos</small>
+                </div>
+              </a>
+              <a
+                href="#news-section"
+                class="dropdown-item"
+                onclick="showSection('news-section')"
+              >
+                <span class="dd-icon">📰</span>
+                <div>
+                  <strong>News & Announcements</strong
+                  ><small>Latest updates</small>
+                </div>
+              </a>
+              <a
+                href="#canteen-section"
+                class="dropdown-item"
+                onclick="showSection('canteen-section')"
+              >
+                <span class="dd-icon">🍽️</span>
+                <div>
+                  <strong>Canteen</strong><small>Menu & food gallery</small>
+                </div>
+              </a>
+              <a
+                href="#support-section"
+                class="dropdown-item"
+                onclick="showSection('support-section')"
+              >
+                <span class="dd-icon">🛠️</span>
+                <div>
+                  <strong>Support</strong><small>Submit a complaint</small>
+                </div>
+              </a>
+              <a
+                href="#study-section"
+                class="dropdown-item"
+                onclick="showSection('study-section')"
+              >
+                <span class="dd-icon">📚</span>
+                <div>
+                  <strong>Study Material</strong
+                  ><small>Resources by dept & year</small>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn-apply" onclick="openModal()">
+            Sign Up / Login
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🏆 Ranked #1 in Engineering Excellence</div>
+        <h1 class="hero-heading">
+          Empowering Students<br /><em>for a Better Tomorrow</em>
+        </h1>
+        <p class="hero-sub">
+          Discover world-class education, cutting-edge research, and
+          transformative experiences that shape the leaders and innovators of
+          the future.
+        </p>
+        <div class="hero-btns">
+          <a href="#admission" class="btn-primary">Apply Now →</a>
+          <a href="#courses" class="btn-outline">Explore Courses ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">10+</span
+            ><span class="stat-label">Years</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">2K+</span
+            ><span class="stat-label">Students</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">200+</span
+            ><span class="stat-label">Placements</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num">98%</span
+            ><span class="stat-label">Success Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll Down</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <div class="about-img-main">
+              <img
+                src="PH1.jpeg"
+                alt="Students on campus"
+                loading="lazy"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80'
+                "
+              />
+            </div>
+            <div class="about-img-badge">
+              <span class="badge-num">10+</span
+              ><span class="badge-text">Years of<br />Excellence</span>
+            </div>
+            <div class="about-img-float">
+              <img
+                src="PH2.jpeg"
+                alt="Students collaborating"
+                loading="lazy"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&q=80'
+                "
+              />
+            </div>
+          </div>
+          <div class="about-content">
+            <div class="section-tag">About Our College</div>
+            <h2 class="section-title">
+              Shaping <em>Brilliant Minds</em> Since 2016
+            </h2>
+            <p>
+              THE STUDY HALL COLLEGE Institute of Technology stands as a beacon
+              of academic excellence in the heart of India. Founded with a
+              vision to provide quality technical education, we have
+              consistently produced engineers, managers, and technologists who
+              lead industries worldwide.
+            </p>
+            <p>
+              Our rigorous curriculum, world-class infrastructure, and dedicated
+              faculty ensure every student receives an education that's both
+              theoretically grounded and practically relevant. We blend
+              tradition with innovation to create holistic learning experiences.
+            </p>
+            <p>
+              With state-of-the-art laboratories, a vibrant campus life, and
+              strong industry partnerships, SHC nurtures not just academic
+              brilliance but also entrepreneurial spirit and social
+              responsibility.
+            </p>
+            <div class="highlights-grid">
+              <div class="highlight-card">
+                <span class="highlight-icon">🏅</span
+                ><span class="highlight-num">10+</span
+                ><span class="highlight-text">Years of Excellence</span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-icon">👩‍🎓</span
+                ><span class="highlight-num">2,000+</span
+                ><span class="highlight-text">Students Enrolled</span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-icon">💼</span
+                ><span class="highlight-num">200+</span
+                ><span class="highlight-text">Placements/Year</span>
+              </div>
+              <div class="highlight-card">
+                <span class="highlight-icon">🏫</span
+                ><span class="highlight-num">50+</span
+                ><span class="highlight-text">Industry Partners</span>
+              </div>
+            </div>
+            <a href="#about" class="btn-primary">Discover More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section class="courses section" id="courses">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Academic Programs</div>
+          <h2 class="section-title">Our Popular <em>Courses</em></h2>
+          <p class="section-desc">
+            Explore our diverse range of undergraduate and postgraduate programs
+            designed to prepare you for the challenges of tomorrow.
+          </p>
+        </div>
+        <div class="courses-grid">
+          <div class="course-card">
+            <div class="course-icon">💻</div>
+            <div class="course-badge">UG Program</div>
+            <h3>BCA</h3>
+            <p>
+              Bachelor of Computer Applications — a 3-year program covering
+              programming, database management, web technologies, and software
+              development.
+            </p>
+            <div class="course-meta">
+              <span>3 Years</span><span>6 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+          <div class="course-card">
+            <div class="course-icon">📊</div>
+            <div class="course-badge">UG Program</div>
+            <h3>BBA</h3>
+            <p>
+              Bachelor of Business Administration — a comprehensive 3-year
+              program in management, marketing, finance, and entrepreneurship.
+            </p>
+            <div class="course-meta">
+              <span>3 Years</span><span>6 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+          <div class="course-card featured">
+            <div class="course-icon">⚙️</div>
+            <div class="course-badge popular">Most Popular</div>
+            <h3>B.Tech</h3>
+            <p>
+              Bachelor of Technology — a 4-year flagship engineering program
+              with specializations in CS, IT, ECE, ME, and Civil Engineering.
+            </p>
+            <div class="course-meta">
+              <span>4 Years</span><span>8 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+          <div class="course-card featured">
+            <div class="course-icon">🎓</div>
+            <div class="course-badge popular">Top Rated</div>
+            <h3>B.Com</h3>
+            <p>
+              B.Com: Focuses on accounting, finance, taxation, and business
+              studies for commerce careers and entrepreneurship opportunities.
+            </p>
+            <div class="course-meta">
+              <span>3 Years</span><span>6 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+          <div class="course-card">
+            <div class="course-icon">🔬</div>
+            <div class="course-badge">UG Program</div>
+            <h3>BA.JMC</h3>
+            <p>
+              BAJMC: Covers journalism, media, advertising, and digital
+              communication for media careers and content creation fields.
+            </p>
+            <div class="course-meta">
+              <span>3 Years</span><span>6 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+          <div class="course-card">
+            <div class="course-icon">🖥️</div>
+            <div class="course-badge">PG Program</div>
+            <h3>MCA</h3>
+            <p>
+              Master of Computer Applications — a 2-year advanced program in
+              software engineering, AI/ML, cloud computing, and cybersecurity.
+            </p>
+            <div class="course-meta">
+              <span>2 Years</span><span>4 Semesters</span>
+            </div>
+            <a href="#" class="course-btn">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE US ===== -->
+    <section class="why-us" id="faculty">
+      <div class="why-bg-pattern"></div>
+      <div class="container">
+        <div class="section-header light">
+          <div class="section-tag light">Why Choose Us</div>
+          <h2 class="section-title light">Faculty &<em>Their Qualifications</em></h2>
+          <p class="section-desc light">
+            We go beyond textbooks to deliver an education that's immersive,
+            industry-ready, and truly transformative.
+          </p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon-wrap">
+              <span class="why-icon"></span><img src="d.jpeg" alt="" />
+            </div>
+            <h3>Dr. Himanshu Singh</h3>
+            <p>
+              Designation: Director Qualification: MJMC, PhD, UGC NET (Mass
+              Communication), ICSSR-CSDS Fellowship (2014-17) Specialization:
+              Cultural Studies, Communication Research, Framing & Content
+              Analysis, Advertising
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon-wrap">
+              <span class="why-icon"></span><img src="dean.jpeg" alt="" />
+            </div>
+            <h3>Dr. Neha Mahendra</h3>
+            <p>
+              Designation: Dean Academics Department: BCA Qualification: MCA,
+              MTech (IT), PhD (Computer Applications) Specialization: Software
+              Security Testing (Design Phase), Design and Analysis of Algorithms
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon-wrap">
+              <span class="why-icon"></span><img src="h.jpeg" alt="" />
+            </div>
+            <h3>Mrs. Archana A</h3>
+            <p>
+              Designation: Department Incharge & Assistant Professor Department:
+              BCA Qualification: MCA, UGC NET Specialization: Data Structure and
+              Algorithms
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon-wrap">
+              <span class="why-icon"></span><img src="a.jpeg" alt="" />
+            </div>
+            <h3>Mr. Izhar Ahmad</h3>
+            <p>
+              Designation: Assistant Professor Department: BCA Qualification:
+              MCA Specialization: Programming Languages, Database Management
+              Systems and Web Development
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENTS SECTION ===== -->
+    <section class="events-section extra-section" id="events-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Campus Life</div>
+          <h2 class="section-title">College <em>Events & Gallery</em></h2>
+          <p class="section-desc">
+            A glimpse into the vibrant, energetic life at The Study Hall College
+            — where memories are made every day.
+          </p>
+        </div>
+        <div class="events-filter">
+          <button class="filter-btn active" onclick="filterEvents(this, 'all')">
+            All Events
+          </button>
+          <button class="filter-btn" onclick="filterEvents(this, 'cultural')">
+            Cultural
+          </button>
+          <button class="filter-btn" onclick="filterEvents(this, 'technical')">
+            Technical
+          </button>
+          <button class="filter-btn" onclick="filterEvents(this, 'sports')">
+            Sports
+          </button>
+        </div>
+        <div class="events-grid">
+          <div class="event-card" data-cat="cultural">
+            <div class="event-img-wrap">
+              <img src="dandiya.jpeg" alt="Annual Fest" loading="lazy" />
+              <div class="event-overlay"><span>Dandiya Nights 2025</span></div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat cultural">Cultural</span>
+              <h4>Dandiya Nights 2025</h4>
+              <p>🗓 10 Octoober, 2025 · Main Auditorium</p>
+            </div>
+          </div>
+          <div class="event-card tall" data-cat="technical">
+            <div class="event-img-wrap">
+              <img src="hackathon.jpeg" alt="Hackathon" loading="lazy" />
+              <div class="event-overlay"><span>Web Hackathon 2025</span></div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat technical">Technical</span>
+              <h4>Web Hackathon 2025</h4>
+              <p>🗓 Feb 10–12, 2025 · Tech Block</p>
+            </div>
+          </div>
+          <div class="event-card" data-cat="sports">
+            <div class="event-img-wrap">
+              <img src="in.jpeg" alt="Sports Day" loading="lazy" />
+              <div class="event-overlay"><span>Annual Sports Day</span></div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat sports">Sports</span>
+              <h4>Annual Sports Day 2025</h4>
+              <p>🗓 Jan 26, 2025 · Sports Ground</p>
+            </div>
+          </div>
+          <div class="event-card" data-cat="cultural">
+            <div class="event-img-wrap">
+              <img src="carnival.jpeg" alt="Convocation" loading="lazy" />
+              <div class="event-overlay">
+                <span>Winter Carnival Ceremony 2025</span>
+              </div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat cultural">Cultural</span>
+              <h4>Winter Carnival Ceremony 2025</h4>
+              <p>🗓 Dec 29, 2025 · Auditorium</p>
+            </div>
+          </div>
+          <div class="event-card tall" data-cat="sports">
+            <div class="event-img-wrap">
+              <img src="out.jpeg" alt="Cricket Tournament" loading="lazy" />
+              <div class="event-overlay">
+                <span>Spardha Sports Tournament</span>
+              </div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat sports">Sports</span>
+              <h4>Spardha Sports Tournament</h4>
+              <p>🗓 Feb 7-12, 2026 · Ground</p>
+            </div>
+          </div>
+          <div class="event-card" data-cat="technical">
+            <div class="event-img-wrap">
+              <img src="PH2.jpeg" alt="Robotics" loading="lazy" />
+              <div class="event-overlay"><span>Robotics Workshop</span></div>
+            </div>
+            <div class="event-info">
+              <span class="event-cat technical">Technical</span>
+              <h4>Robotics & AI Workshop</h4>
+              <p>🗓 Oct 14, 2025· Engineering Lab</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS & ANNOUNCEMENTS SECTION ===== -->
+    <section class="news-section extra-section" id="news-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Stay Updated</div>
+          <h2 class="section-title">News & <em>Announcements</em></h2>
+          <p class="section-desc">
+            Stay informed with the latest happenings, exam schedules, holidays,
+            and important notices from the college.
+          </p>
+        </div>
+        <div class="news-layout">
+          <div class="news-main">
+            <div class="news-card featured-news">
+              <div class="news-img">
+                <img
+                  src="news.jpeg"
+                  alt="Admissions"
+                  loading="lazy"
+                />
+              </div>
+              <div class="news-body">
+                <span class="news-tag admission">📢 Admissions</span>
+                <h3>Online Admissions for 2026–27 Academic Session Now Open</h3>
+                <p>
+                  The Study Hall College is pleased to announce that
+                  applications for the academic session 2026–27 are now open for
+                  all UG and PG programs. Interested candidates can apply online
+                  through the official portal.
+                </p>
+                <div class="news-meta">
+                  <span>📅 June 1, 2026</span
+                  ><a href="#" class="news-read">Read More →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="news-list">
+              <div class="news-item">
+                <div class="news-item-date">
+                  <span class="date-day">28</span
+                  ><span class="date-mo">May</span>
+                </div>
+                <div class="news-item-body">
+                  <span class="news-tag exam">📝 Exam</span>
+                  <h4>End Semester Examination Schedule – May 2026</h4>
+                  <p>
+                    The end-semester examinations for all programs will commence
+                    from June 10, 2026. Students are advised to download their
+                    admit cards from the portal.
+                  </p>
+                  <span class="news-date-full">📅 May 28, 2026</span>
+                </div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-date">
+                  <span class="date-day">20</span
+                  ><span class="date-mo">May</span>
+                </div>
+                <div class="news-item-body">
+                  <span class="news-tag scholarship">🏅 Scholarship</span>
+                  <h4>Merit Scholarship Applications Open for Session 2026</h4>
+                  <p>
+                    Students with aggregate above 75% in previous semester are
+                    eligible to apply for the merit scholarship. Last date: June
+                    5, 2026.
+                  </p>
+                  <span class="news-date-full">📅 May 20, 2026</span>
+                </div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-date">
+                  <span class="date-day">15</span
+                  ><span class="date-mo">May</span>
+                </div>
+                <div class="news-item-body">
+                  <span class="news-tag holiday">🏖 Holiday</span>
+                  <h4>
+                    Summer Vacation Notice – College Closed June 25 to July 10
+                  </h4>
+                  <p>
+                    The college will remain closed for summer vacation from June
+                    25 to July 10, 2026. Regular classes will resume July 11,
+                    2026.
+                  </p>
+                  <span class="news-date-full">📅 May 15, 2026</span>
+                </div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-date">
+                  <span class="date-day">10</span
+                  ><span class="date-mo">May</span>
+                </div>
+                <div class="news-item-body">
+                  <span class="news-tag placement">💼 Placement</span>
+                  <h4>
+                    Campus Placement Drive – TCS & Infosys Visiting on June 3
+                  </h4>
+                  <p>
+                    TCS and Infosys will conduct a campus placement drive on
+                    June 3, 2026. Final-year students of B.Tech and MCA can
+                    register before May 30.
+                  </p>
+                  <span class="news-date-full">📅 May 10, 2026</span>
+                </div>
+              </div>
+              <div class="news-item">
+                <div class="news-item-date">
+                  <span class="date-day">5</span
+                  ><span class="date-mo">May</span>
+                </div>
+                <div class="news-item-body">
+                  <span class="news-tag event">🎉 Event</span>
+                  <h4>
+                    Annual Sports Day Registration Begins – All Students Invited
+                  </h4>
+                  <p>
+                    Registration for Annual Sports Day 2026 is now open.
+                    Students can register for athletics, cricket, football,
+                    badminton, and chess.
+                  </p>
+                  <span class="news-date-full">📅 May 5, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="news-sidebar">
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">📌 Notice Board</h4>
+              <ul class="notice-list">
+                <li><a href="#">Fee submission last date: June 15, 2026</a></li>
+                <li>
+                  <a href="#">Internal assessment result upload deadline</a>
+                </li>
+                <li>
+                  <a href="#">Anti-ragging committee meeting on June 2</a>
+                </li>
+                <li><a href="#">Library books return before May 31</a></li>
+                <li><a href="#">NAAC peer team visit scheduled in July</a></li>
+                <li><a href="#">ID card renewal for existing students</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-card">
+              <h4 class="sidebar-title">📅 Academic Calendar</h4>
+              <ul class="calendar-list">
+                <li>
+                  <span class="cal-date">Jun 10</span
+                  ><span>Semester Exams Begin</span>
+                </li>
+                <li>
+                  <span class="cal-date">Jun 25</span
+                  ><span>Summer Vacation Starts</span>
+                </li>
+                <li>
+                  <span class="cal-date">Jul 11</span
+                  ><span>New Semester Opens</span>
+                </li>
+                <li>
+                  <span class="cal-date">Aug 15</span
+                  ><span>Independence Day</span>
+                </li>
+                <li>
+                  <span class="cal-date">Sep 5</span><span>Teacher's Day</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CANTEEN SECTION ===== -->
+    <section class="canteen-section extra-section" id="canteen-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Campus Dining</div>
+          <h2 class="section-title">Our College <em>Canteen</em></h2>
+          <p class="section-desc">
+            Freshly prepared, hygienic, and delicious — the SHC canteen serves
+            over 500 students daily with a wide variety of meals.
+          </p>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="canteen-gallery">
+          <div class="canteen-img big">
+            <img
+              src="canteen.jpeg"
+              alt="Canteen interior"
+              loading="lazy"
+            />
+            <div class="img-cap">🍽️ Main Dining Hall</div>
+          </div>
+          <div class="canteen-img">
+            <img
+              src="https://th.bing.com/th/id/OIP.fPrIMMqOYHRshWdKR1IhuwHaEK?w=313&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+              alt="Food"
+              loading="lazy"
+            />
+            <div class="img-cap">🥘 Hot Meals</div>
+          </div>
+          <div class="canteen-img">
+            <img
+              src="https://tse4.mm.bing.net/th/id/OIP.-obIqPAFzUDRgB_t28JvTwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="Snacks"
+              loading="lazy"
+            />
+            <div class="img-cap">🍕 Snacks Counter</div>
+          </div>
+          <div class="canteen-img">
+            <img
+              src="https://tse1.mm.bing.net/th/id/OIP.9DkVCuH19iP83r7OKbGQugHaJV?w=720&h=908&rs=1&pid=ImgDetMain&o=7&rm=3"
+              alt="Beverages"
+              loading="lazy"
+            />
+            <div class="img-cap">☕ Beverages</div>
+          </div>
+          <div class="canteen-img">
+            <img
+              src="https://th.bing.com/th/id/OIP.lgjoDtUtfyOqvaG0HapLvwHaE7?w=275&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+              alt="Desserts"
+              loading="lazy"
+            />
+            <div class="img-cap">🍰 Desserts</div>
+          </div>
+        </div>
+
+        <!-- Menu Section -->
+        <div class="canteen-info">
+          <div class="canteen-timing">
+            <h3>🕐 Canteen Timings</h3>
+            <div class="timing-grid">
+              <div class="timing-item">
+                <span>Breakfast</span><strong>7:30 – 9:30 AM</strong>
+              </div>
+              <div class="timing-item">
+                <span>Lunch</span><strong>12:00 – 2:30 PM</strong>
+              </div>
+              <div class="timing-item">
+                <span>Snacks</span><strong>4:00 – 5:30 PM</strong>
+              </div>
+              <div class="timing-item">
+                <span>Dinner</span><strong>7:00 – 9:00 PM</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <h3 class="menu-title">📋 Today's Menu</h3>
+          <div class="menu-tabs">
+            <button
+              class="menu-tab active"
+              onclick="switchMenu(this, 'breakfast')"
+            >
+              🌅 Breakfast
+            </button>
+            <button class="menu-tab" onclick="switchMenu(this, 'lunch')">
+              ☀️ Lunch
+            </button>
+            <button class="menu-tab" onclick="switchMenu(this, 'snacks')">
+              🌆 Snacks
+            </button>
+            <button class="menu-tab" onclick="switchMenu(this, 'dinner')">
+              🌙 Dinner
+            </button>
+          </div>
+
+          <div class="menu-content active" id="menu-breakfast">
+            <div class="menu-grid">
+              <div class="menu-item">
+                <div class="menu-emoji">🍞</div>
+                <div class="menu-details">
+                  <h5>Bread & Butter</h5>
+                  <p>Freshly baked with jam & peanut butter</p>
+                  <span class="menu-price">₹20</span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-emoji">🍳</div>
+                <div class="menu-details">
+                  <h5>Egg Omelette</h5>
+                  <p>2-egg omelette with veggies & toast</p>
+                  <span class="menu-price">₹35</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🥣</div>
+                <div class="menu-details">
+                  <h5>Poha / Upma</h5>
+                  <p>Classic Indian breakfast with chutney</p>
+                  <span class="menu-price">₹25</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🥛</div>
+                <div class="menu-details">
+                  <h5>Milk & Cornflakes</h5>
+                  <p>Full cream milk with cereal</p>
+                  <span class="menu-price">₹30</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🫖</div>
+                <div class="menu-details">
+                  <h5>Chai / Coffee</h5>
+                  <p>Hot tea or coffee, freshly brewed</p>
+                  <span class="menu-price">₹10</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🧆</div>
+                <div class="menu-details">
+                  <h5>Idli Sambar</h5>
+                  <p>South Indian style with coconut chutney</p>
+                  <span class="menu-price">₹30</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-content" id="menu-lunch">
+            <div class="menu-grid">
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍚</div>
+                <div class="menu-details">
+                  <h5>Dal Chawal</h5>
+                  <p>Yellow dal with steamed basmati rice</p>
+                  <span class="menu-price">₹50</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🫓</div>
+                <div class="menu-details">
+                  <h5>Roti Sabzi</h5>
+                  <p>Fresh rotis with seasonal vegetable</p>
+                  <span class="menu-price">₹45</span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-emoji">🍗</div>
+                <div class="menu-details">
+                  <h5>Chicken Curry</h5>
+                  <p>North Indian style chicken with gravy</p>
+                  <span class="menu-price">₹80</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🥗</div>
+                <div class="menu-details">
+                  <h5>Salad Bowl</h5>
+                  <p>Fresh mixed vegetables with dressing</p>
+                  <span class="menu-price">₹20</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍛</div>
+                <div class="menu-details">
+                  <h5>Paneer Masala</h5>
+                  <p>Cottage cheese in rich tomato gravy</p>
+                  <span class="menu-price">₹65</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍮</div>
+                <div class="menu-details">
+                  <h5>Sweet (Kheer)</h5>
+                  <p>Rice pudding with cardamom</p>
+                  <span class="menu-price">₹25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-content" id="menu-snacks">
+            <div class="menu-grid">
+              <div class="menu-item veg">
+                <div class="menu-emoji">🥪</div>
+                <div class="menu-details">
+                  <h5>Veg Sandwich</h5>
+                  <p>Grilled with cheese & veggies</p>
+                  <span class="menu-price">₹40</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍕</div>
+                <div class="menu-details">
+                  <h5>Veg Pizza Slice</h5>
+                  <p>Classic margherita or farm fresh</p>
+                  <span class="menu-price">₹55</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍟</div>
+                <div class="menu-details">
+                  <h5>French Fries</h5>
+                  <p>Crispy fries with ketchup & mayo</p>
+                  <span class="menu-price">₹30</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🧋</div>
+                <div class="menu-details">
+                  <h5>Cold Coffee</h5>
+                  <p>Blended with ice cream</p>
+                  <span class="menu-price">₹45</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🥤</div>
+                <div class="menu-details">
+                  <h5>Fresh Juice</h5>
+                  <p>Seasonal fruits, freshly squeezed</p>
+                  <span class="menu-price">₹35</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍩</div>
+                <div class="menu-details">
+                  <h5>Samosa / Kachori</h5>
+                  <p>Deep fried snacks with green chutney</p>
+                  <span class="menu-price">₹15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-content" id="menu-dinner">
+            <div class="menu-grid">
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍲</div>
+                <div class="menu-details">
+                  <h5>Thali (Veg)</h5>
+                  <p>Full meal with dal, sabzi, rice, roti & salad</p>
+                  <span class="menu-price">₹70</span>
+                </div>
+              </div>
+              <div class="menu-item">
+                <div class="menu-emoji">🍖</div>
+                <div class="menu-details">
+                  <h5>Thali (Non-Veg)</h5>
+                  <p>Full meal with chicken/egg curry</p>
+                  <span class="menu-price">₹90</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🧆</div>
+                <div class="menu-details">
+                  <h5>Chole Bhature</h5>
+                  <p>Spiced chickpeas with fried bread</p>
+                  <span class="menu-price">₹50</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍜</div>
+                <div class="menu-details">
+                  <h5>Veg Noodles</h5>
+                  <p>Hakka style with soy sauce</p>
+                  <span class="menu-price">₹55</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">🍨</div>
+                <div class="menu-details">
+                  <h5>Ice Cream</h5>
+                  <p>2 scoops – vanilla, chocolate or strawberry</p>
+                  <span class="menu-price">₹30</span>
+                </div>
+              </div>
+              <div class="menu-item veg">
+                <div class="menu-emoji">☕</div>
+                <div class="menu-details">
+                  <h5>Herbal Tea</h5>
+                  <p>Ginger, tulsi, or lemon grass</p>
+                  <span class="menu-price">₹15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPORT SECTION ===== -->
+    <section class="support-section extra-section" id="support-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Help Desk</div>
+          <h2 class="section-title">Support & <em>Complaint Box</em></h2>
+          <p class="section-desc">
+            We are committed to resolving your issues promptly. Submit your
+            complaint or feedback and our team will respond within 24 hours.
+          </p>
+        </div>
+        <div class="support-layout">
+          <div class="support-info">
+            <h3>📞 How Can We Help?</h3>
+            <p>
+              Our support team is available Monday to Saturday, 9 AM to 5 PM.
+              For urgent matters, please contact the administration office
+              directly.
+            </p>
+            <div class="support-cards">
+              <div class="support-card">
+                <span>🎓</span>
+                <div>
+                  <strong>Academic Issues</strong
+                  ><small>Exams, results, attendance</small>
+                </div>
+              </div>
+              <div class="support-card">
+                <span>🏠</span>
+                <div>
+                  <strong>Hostel & Facilities</strong
+                  ><small>Maintenance, amenities</small>
+                </div>
+              </div>
+              <div class="support-card">
+                <span>💳</span>
+                <div>
+                  <strong>Fee & Finance</strong
+                  ><small>Fee queries, scholarships</small>
+                </div>
+              </div>
+              <div class="support-card">
+                <span>🔒</span>
+                <div>
+                  <strong>Safety & Security</strong
+                  ><small>Campus safety concerns</small>
+                </div>
+              </div>
+              <div class="support-card">
+                <span>💻</span>
+                <div>
+                  <strong>IT & Technical</strong
+                  ><small>Portal access, library</small>
+                </div>
+              </div>
+              <div class="support-card">
+                <span>🤝</span>
+                <div>
+                  <strong>Student Welfare</strong
+                  ><small>Counselling & anti-ragging</small>
+                </div>
+              </div>
+            </div>
+            <div class="support-hotline">
+              <h4>🚨 Helpline Numbers</h4>
+              <p><strong>Anti-Ragging Cell:</strong> +91-8400078600</p>
+              <p><strong>Student Welfare:</strong> +91-8400078601</p>
+              <p><strong>Admin Office:</strong> +91-8400078621</p>
+            </div>
+          </div>
+
+          <div class="support-form-wrap">
+            <div class="support-form-card">
+              <h3>📝 Submit a Complaint / Feedback</h3>
+              <p>
+                All submissions are confidential. We take every complaint
+                seriously.
+              </p>
+              <form class="support-form" onsubmit="submitSupport(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Your full name" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" placeholder="e.g., BCA2024001" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" placeholder="+91 00000 00000" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select required>
+                    <option value="">Select category</option>
+                    <option>Academic Issues</option>
+                    <option>Hostel & Facilities</option>
+                    <option>Fee & Finance</option>
+                    <option>Safety & Security</option>
+                    <option>IT & Technical</option>
+                    <option>Student Welfare</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Subject</label>
+                  <input
+                    type="text"
+                    placeholder="Brief subject of your complaint"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Describe Your Issue</label>
+                  <textarea
+                    rows="5"
+                    placeholder="Please describe your complaint or feedback in detail..."
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Priority Level</label>
+                  <div class="priority-group">
+                    <label class="priority-opt"
+                      ><input type="radio" name="priority" value="low" />
+                      <span class="low">Low</span></label
+                    >
+                    <label class="priority-opt"
+                      ><input
+                        type="radio"
+                        name="priority"
+                        value="medium"
+                        checked
+                      />
+                      <span class="medium">Medium</span></label
+                    >
+                    <label class="priority-opt"
+                      ><input type="radio" name="priority" value="high" />
+                      <span class="high">High</span></label
+                    >
+                    <label class="priority-opt"
+                      ><input type="radio" name="priority" value="urgent" />
+                      <span class="urgent">Urgent</span></label
+                    >
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary support-submit">
+                  Submit Complaint →
+                </button>
+              </form>
+              <div class="support-success hidden" id="supportSuccess">
+                <span class="success-icon">✅</span>
+                <h4>Complaint Submitted Successfully!</h4>
+                <p>
+                  Your complaint ID is <strong>#SHC-2026-0042</strong>. We'll
+                  respond within 24 hours.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDY MATERIAL SECTION ===== -->
+    <section class="study-section extra-section" id="study-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Learning Resources</div>
+          <h2 class="section-title">Study <em>Materials</em></h2>
+          <p class="section-desc">
+            Access lecture notes, previous year papers, assignments, and
+            reference books — organized by department and year.
+          </p>
+        </div>
+
+        <!-- Department Tabs -->
+        <div class="dept-tabs">
+          <button class="dept-tab active" onclick="switchDept(this, 'btech')">
+            ⚙️ B.Tech
+          </button>
+          <button class="dept-tab" onclick="switchDept(this, 'bca')">
+            💻 BCA
+          </button>
+          <button class="dept-tab" onclick="switchDept(this, 'bba')">
+            📊 BBA
+          </button>
+          <button class="dept-tab" onclick="switchDept(this, 'bcom')">
+            🎓 B.Com
+          </button>
+          <button class="dept-tab" onclick="switchDept(this, 'bajmc')">
+            🔬 BA.JMC
+          </button>
+          <button class="dept-tab" onclick="switchDept(this, 'mca')">
+            🖥️ MCA
+          </button>
+        </div>
+
+        <!-- B.Tech -->
+        <div class="dept-content active" id="dept-btech">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year (Semester 1 & 2)</span
+                ><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Engineering Mathematics – I</h5>
+                      <small>Lecture Notes · PDF · 2.4 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Physics for Engineers</h5>
+                      <small>Lecture Notes · PDF · 3.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Basic Programming C/C++</h5>
+                      <small>Lab Manual · PDF · 4.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📊</div>
+                    <div class="mat-info">
+                      <h5>Engineering Drawing</h5>
+                      <small>Reference Book · PDF · 5.6 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Communication Skills</h5>
+                      <small>Lecture Notes · PDF · 1.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year (Semester 3 & 4)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Data Structures & Algorithms</h5>
+                      <small>Lecture Notes · PDF · 3.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Database Management Systems</h5>
+                      <small>Lecture Notes · PDF · 4.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 2.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Operating Systems</h5>
+                      <small>Lab Manual · PDF · 3.7 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Third Year (Semester 5 & 6)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Computer Networks</h5>
+                      <small>Lecture Notes · PDF · 4.5 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Software Engineering</h5>
+                      <small>Lecture Notes · PDF · 3.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.9 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Web Development Lab</h5>
+                      <small>Lab Manual · PDF · 5.0 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Fourth Year (Semester 7 & 8)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Machine Learning & AI</h5>
+                      <small>Lecture Notes · PDF · 6.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Major Project Guidelines</h5>
+                      <small>Project Manual · PDF · 2.0 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.5 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BCA -->
+        <div class="dept-content" id="dept-bca">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year (Semester 1 & 2)</span
+                ><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Fundamentals of Computers</h5>
+                      <small>Lecture Notes · PDF · 2.0 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>C Programming</h5>
+                      <small>Lecture Notes · PDF · 3.3 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.6 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Mathematics for BCA</h5>
+                      <small>Lecture Notes · PDF · 2.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year (Semester 3 & 4)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Java Programming</h5>
+                      <small>Lecture Notes · PDF · 4.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>DBMS with Oracle</h5>
+                      <small>Lecture Notes · PDF · 3.9 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Third Year (Semester 5 & 6)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Web Technology (PHP/Node)</h5>
+                      <small>Lecture Notes · PDF · 5.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Final Project Guide</h5>
+                      <small>Project Manual · PDF · 1.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BBA / B.Com / BA.JMC / MCA — simplified versions -->
+        <div class="dept-content" id="dept-bba">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year</span><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Principles of Management</h5>
+                      <small>Lecture Notes · PDF · 2.5 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Business Communication</h5>
+                      <small>Lecture Notes · PDF · 1.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.3 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Marketing Management</h5>
+                      <small>Lecture Notes · PDF · 3.0 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Third Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Strategic Management</h5>
+                      <small>Lecture Notes · PDF · 2.7 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dept-content" id="dept-bcom">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year</span><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Financial Accounting</h5>
+                      <small>Lecture Notes · PDF · 3.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Business Law</h5>
+                      <small>Lecture Notes · PDF · 2.4 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 1.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Cost Accounting</h5>
+                      <small>Lecture Notes · PDF · 2.9 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Third Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Income Tax & GST</h5>
+                      <small>Lecture Notes · PDF · 3.5 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dept-content" id="dept-bajmc">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year</span><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Introduction to Journalism</h5>
+                      <small>Lecture Notes · PDF · 2.1 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Mass Communication Theory</h5>
+                      <small>Lecture Notes · PDF · 2.6 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Digital Media & Advertising</h5>
+                      <small>Lecture Notes · PDF · 3.4 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Third Year</span><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Public Relations & Event Mgmt</h5>
+                      <small>Lecture Notes · PDF · 2.8 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dept-content" id="dept-mca">
+          <div class="year-accordion">
+            <div class="year-block open">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 First Year (Semester 1 & 2)</span
+                ><span class="year-arrow">▲</span>
+              </div>
+              <div class="year-body">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Advanced Java & Spring Boot</h5>
+                      <small>Lecture Notes · PDF · 5.3 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Cloud Computing (AWS/Azure)</h5>
+                      <small>Lecture Notes · PDF · 4.7 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📝</div>
+                    <div class="mat-info">
+                      <h5>Previous Year Papers – 2024</h5>
+                      <small>Exam Papers · PDF · 2.0 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="year-block">
+              <div class="year-header" onclick="toggleYear(this)">
+                <span>📅 Second Year (Semester 3 & 4)</span
+                ><span class="year-arrow">▼</span>
+              </div>
+              <div class="year-body hidden">
+                <div class="material-grid">
+                  <div class="material-card">
+                    <div class="mat-icon">📄</div>
+                    <div class="mat-info">
+                      <h5>Machine Learning (Python)</h5>
+                      <small>Lecture Notes · PDF · 6.2 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                  <div class="material-card">
+                    <div class="mat-icon">📋</div>
+                    <div class="mat-info">
+                      <h5>Dissertation Guide</h5>
+                      <small>Project Manual · PDF · 1.9 MB</small>
+                    </div>
+                    <a href="#" class="mat-btn">⬇ Download</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials section" id="admission">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Student Voices</div>
+          <h2 class="section-title">What Our <em>Students Say</em></h2>
+          <p class="section-desc">
+            Real stories from students who transformed their futures with us.
+          </p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">
+              Study hall college gave me more than a degree — it gave me
+              confidence, skills, and a network. The faculty genuinely cares
+              about your growth.
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">RS</div>
+              <div class="testi-info">
+                <strong>Rahul Sharma</strong><span>B.Tech CSE, Batch 2023</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <div class="testi-card featured-testi">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">
+              The MCA program here is world-class. The case studies, industry
+              visits, and live projects prepared me for real world problems.
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">PK</div>
+              <div class="testi-info">
+                <strong>Priya Kulkarni</strong><span>MCA, Batch 2024</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-quote">"</div>
+            <p class="testi-text">
+              From the very first day, the environment at Study hall college
+              felt inspiring. The labs, the teachers, and my peers all pushed me
+              to be better.
+            </p>
+            <div class="testi-author">
+              <div class="testi-avatar">AM</div>
+              <div class="testi-info">
+                <strong>Arjun Mehta</strong><span>MCA, Batch 2023</span>
+              </div>
+            </div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="cta-banner" id="contact">
+      <div class="cta-bg"></div>
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Shape Your Future?</h2>
+          <p>
+            Applications for the 2026 academic year are now open. Limited seats
+            available. Secure your place today.
+          </p>
+          <div class="cta-btns">
+            <a href="#" class="btn-primary">Apply for 2026 →</a>
+            <a href="#" class="btn-outline-white">Download Brochure</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <div class="logo-icon">
+                <img
+                  class="imagelogo"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfMysFSHWpJbCNRlbeECPll4XZVtBghLX23g&s"
+                  alt="logo"
+                />
+              </div>
+              <div class="logo-text">
+                <span class="logo-main">THE STUDY HALL COLLEGE</span
+                ><span class="logo-sub">Institute of Technology</span>
+              </div>
+            </a>
+            <p class="footer-desc">
+              Empowering minds, shaping futures, and driving excellence in
+              technical and management education since 2016.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-btn">f</a
+              ><a href="#" class="social-btn">𝕏</a
+              ><a href="#" class="social-btn">in</a
+              ><a href="#" class="social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#courses">Courses</a></li>
+              <li><a href="#faculty">Faculty</a></li>
+              <li><a href="#admission">Admissions</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Programs</h4>
+            <ul class="footer-links">
+              <li><a href="#">B.Tech Engineering</a></li>
+              <li><a href="#">BCA</a></li>
+              <li><a href="#">BBA</a></li>
+              <li><a href="#">BA.JMC</a></li>
+              <li><a href="#">B.Com</a></li>
+              <li><a href="#">MCA</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Contact Us</h4>
+            <ul class="footer-contact">
+              <li>
+                <span class="contact-icon">📍</span
+                ><span>Piparsand - Kanpur Road Lucknow (U.P.)</span>
+              </li>
+              <li>
+                <span class="contact-icon">📞</span><span>+91-8400078621</span>
+              </li>
+              <li>
+                <span class="contact-icon">✉</span
+                ><span>thestudyhallcollege@gmail.com</span>
+              </li>
+              <li>
+                <span class="contact-icon">🕒</span
+                ><span>Mon – Sat: 9:00 AM – 3:00 PM</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p>
+            © 2026 THE STUDY HALL COLLEGE Institute of Technology. All Rights
+            Reserved.
+          </p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Use</a
+            ><a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+      // --- Modal ---
+      function openModal() {
+        document.getElementById("authModal").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        document.getElementById("authModal").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+      function switchTab(tab) {
+        document
+          .getElementById("loginForm")
+          .classList.toggle("hidden", tab !== "login");
+        document
+          .getElementById("signupForm")
+          .classList.toggle("hidden", tab !== "signup");
+        document
+          .getElementById("loginTab")
+          .classList.toggle("active", tab === "login");
+        document
+          .getElementById("signupTab")
+          .classList.toggle("active", tab === "signup");
+      }
+      document
+        .getElementById("authModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+
+      // --- Show section ---
+      function showSection(id) {
+        document
+          .getElementById(id)
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+        // Close mobile nav
+        document.getElementById("nav-toggle").checked = false;
+      }
+
+      // --- Events Filter ---
+      function filterEvents(btn, cat) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".event-card").forEach((card) => {
+          card.style.display =
+            cat === "all" || card.dataset.cat === cat ? "" : "none";
+        });
+      }
+
+      // --- Menu Tabs ---
+      function switchMenu(btn, id) {
+        document
+          .querySelectorAll(".menu-tab")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll(".menu-content")
+          .forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("menu-" + id).classList.add("active");
+      }
+
+      // --- Support Form ---
+      function submitSupport(e) {
+        e.preventDefault();
+        e.target.classList.add("hidden");
+        document.getElementById("supportSuccess").classList.remove("hidden");
+      }
+
+      // --- Dept Tabs ---
+      function switchDept(btn, id) {
+        document
+          .querySelectorAll(".dept-tab")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelectorAll(".dept-content")
+          .forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("dept-" + id).classList.add("active");
+      }
+
+      // --- Year Accordion ---
+      function toggleYear(header) {
+        const block = header.parentElement;
+        const body = block.querySelector(".year-body");
+        const arrow = header.querySelector(".year-arrow");
+        const isOpen = block.classList.contains("open");
+        block.classList.toggle("open", !isOpen);
+        body.classList.toggle("hidden", isOpen);
+        arrow.textContent = isOpen ? "▼" : "▲";
+      }
+
+      // --- Sticky navbar shadow ---
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 20);
+      });
+    </script>
+  </body>
+</html>
